@@ -1,0 +1,25 @@
+name: Build httpblock.dylib
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        run: make
+
+      - name: Cek hasil
+        run: |
+          file httpblock.dylib
+          lipo -info httpblock.dylib
+          otool -L httpblock.dylib
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: httpblock-dylib
+          path: httpblock.dylib
